@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Live Minecraft server status for ASCENSION FFA — players online, server MOTD, version and server icon.">
+<title>ASCENSION FFA | SERVER STATUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#101a2a;--panel2:#142238;--line:#26364b;--text:#eff5ff;--muted:#9aaec5;--gold:#e0bd78;--blue:#85c6ff;--green:#63d7a0;--red:#f17b82;--shadow:0 22px 70px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#244d703d,transparent 55%),var(--bg);color:var(--text);font:14px/1.6 Inter,Arial,sans-serif}.wrap{width:min(1000px,calc(100% - 32px));margin:auto;padding:22px 0 40px}.nav{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:7px 2px 18px;border-bottom:1px solid var(--line);color:var(--muted);font:10px 'DM Mono',monospace;letter-spacing:1.3px}.brand{color:#e7effa;font-weight:500}.navtag{border:1px solid var(--line);border-radius:30px;padding:5px 10px;font-size:9px}.hero{text-align:center;padding:48px 18px 32px}.eyebrow{color:#b8cee5;font:10px 'DM Mono',monospace;letter-spacing:2.2px}.hero h1{font:800 clamp(34px,7vw,58px)/1.08 Manrope,Inter,sans-serif;letter-spacing:-2px;margin:13px 0 7px}.hero h1 span{color:var(--gold)}.hero p{margin:0;color:var(--muted);font-size:12px}.address{display:inline-flex;align-items:center;gap:9px;margin-top:19px;padding:9px 13px;border:1px solid #40546c;background:#111e30;border-radius:8px;color:#d8e8fb;font:12px 'DM Mono',monospace}.address button,.refresh button,.copy{border:0;background:transparent;color:var(--blue);cursor:pointer;font:inherit}.statusbox{max-width:760px;margin:0 auto;border:1px solid #30435b;border-radius:17px;overflow:hidden;background:linear-gradient(150deg,#14243a,#0e1828 70%);box-shadow:var(--shadow)}.statushead{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 18px;border-bottom:1px solid var(--line)}.label{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:#9bb1c9}.state{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.8px}.dot{width:8px;height:8px;border-radius:50%;background:#8393a6;box-shadow:0 0 10px #8393a644}.state.online .dot{background:var(--green);box-shadow:0 0 12px #63d7a088}.state.offline .dot{background:var(--red);box-shadow:0 0 12px #f17b8288}.state.loading .dot{background:var(--gold);animation:pulse 1.2s infinite}@keyframes pulse{50%{opacity:.35}}.mainstatus{padding:26px 25px 23px;display:grid;grid-template-columns:104px 1fr;gap:23px;align-items:center}.iconframe{width:104px;height:104px;padding:9px;background:#091321;border:1px solid #3a4c63;border-radius:13px;box-shadow:inset 0 0 20px #0008}.iconframe img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;border-radius:6px}.serverid h2{font:700 21px Manrope,sans-serif;margin:0 0 4px}.serverid p{margin:0;color:var(--muted);font-size:11px}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 25px 22px}.metric{border:1px solid var(--line);border-radius:10px;background:#0c1726;padding:13px 14px}.metric small{display:block;color:#90a5bc;font:9px 'DM Mono',monospace;letter-spacing:1px;margin-bottom:4px}.metric strong{display:block;font:700 23px Manrope,sans-serif;letter-spacing:-.6px}.metric span{font-size:9px;color:var(--muted)}.motd{margin:0 25px 22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#0b1523}.motdhead{font:9px 'DM Mono',monospace;letter-spacing:1.4px;color:#9bb1c9;margin-bottom:8px}.motdtext{font:12px/1.8 'DM Mono',monospace;color:#e3ecf7;white-space:pre-wrap;overflow-wrap:anywhere;min-height:23px}.barwrap{height:5px;background:#27374c;border-radius:10px;overflow:hidden;margin-top:11px}.bar{height:100%;width:0;background:linear-gradient(90deg,#55bc94,#a2dfae);border-radius:10px;transition:width .5s}.footrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-top:1px solid var(--line);color:#8298b1;font:9px 'DM Mono',monospace}.refresh button{font-size:10px}.refresh button:disabled{opacity:.5;cursor:wait}.bottom{max-width:760px;margin:17px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.info{border:1px solid var(--line);border-radius:10px;background:#0e1827;padding:13px 15px}.info strong{display:block;color:#dce9f8;font:600 10px Manrope,sans-serif;margin-bottom:4px}.info p{color:var(--muted);font-size:10px;margin:0}.edition{display:flex;gap:6px;align-items:center}.edition button{border:1px solid var(--line);border-radius:6px;padding:5px 9px;background:#0c1726;color:#9fb2c9;font:9px 'DM Mono',monospace;cursor:pointer}.edition button.active{border-color:#6685a8;color:#eaf4ff;background:#203852}.note{max-width:760px;text-align:center;margin:19px auto 0;color:#6f849c;font-size:9px}.note a{color:#8bbce8;text-decoration:none}.note a:hover{text-decoration:underline}.error{color:#ffb1b5!important}.hidden{display:none!important}
+@media(max-width:600px){.wrap{width:calc(100% - 22px);padding-top:12px}.hero{padding:37px 8px 26px}.mainstatus{grid-template-columns:76px 1fr;gap:14px;padding:21px 15px}.iconframe{width:76px;height:76px;padding:6px}.serverid h2{font-size:18px}.numbers{padding:0 15px 17px;gap:7px}.metric{padding:10px 8px}.metric strong{font-size:19px}.metric small{font-size:8px}.motd{margin:0 15px 17px;padding:12px}.statushead{padding:12px 14px}.footrow{padding:11px 13px;font-size:8px}.bottom{grid-template-columns:1fr}.nav{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="nav"><div class="brand">ASCENSION FFA <span style="color:#60758c">/</span> SERVER STATUS</div><span class="navtag">LIVE SERVER MONITOR</span></header>
+<section class="hero"><div class="eyebrow">WELCOME TO THE ARENA</div><h1>ASCENSION <span>FFA</span></h1><p>Check the server status before you join.</p><div class="address"><span id="address">ascension.randombayan.com</span><button class="copy" id="copy" aria-label="Copy server address">COPY</button></div></section>
+<section class="statusbox" aria-live="polite">
+<div class="statushead"><span class="label">SERVER STATUS</span><div class="state loading" id="state"><i class="dot"></i><span id="stateText">CHECKING SERVER...</span></div></div>
+<div class="mainstatus"><div class="iconframe"><img id="serverIcon" alt="ASCENSION FFA server icon" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%231d3048'/%3E%3Cpath d='M12 19h40v26H12z' fill='%23dabb7f'/%3E%3Cpath d='M20 27h8v8h-8zm16 0h8v8h-8z' fill='%230b1421'/%3E%3C/svg%3E"></div><div class="serverid"><h2>ASCENSION FFA</h2><p id="version">Waiting for server information...</p></div></div>
+<div class="numbers"><div class="metric"><small>PLAYERS ONLINE</small><strong id="players">—</strong><span id="playerCaption">Awaiting ping</span><div class="barwrap"><div class="bar" id="playerBar"></div></div></div><div class="metric"><small>SERVER VERSION</small><strong id="versionShort">—</strong><span>Detected version</span></div><div class="metric"><small>LATENCY</small><strong id="ping">—</strong><span>Ping from status service</span></div></div>
+<div class="motd"><div class="motdhead">MESSAGE OF THE DAY</div><div class="motdtext" id="motd">Checking the server's MOTD...</div></div>
+<div class="footrow"><span id="updated">LAST CHECK: WAITING</span><div class="refresh"><button id="refresh">↻ REFRESH STATUS</button></div></div>
+</section>
+<div class="bottom"><div class="info"><strong>HOW TO JOIN</strong><p>Open Minecraft Multiplayer, add a server, and enter <b>ascension.randombayan.com</b>.</p></div><div class="info"><strong>STATUS DETAILS</strong><p id="detail">The page checks the server automatically and refreshes approximately once per minute.</p></div></div>
+<p class="note">Status information supplied by <a href="https://whiscey.net/minecraft-server-status-api" target="_blank" rel="noopener noreferrer">Whiscey Minecraft Server Status API</a>. Results may be cached briefly by the status provider.</p>
+</main>
+<script>
+(() => {
+  const SERVER = "ascension.randombayan.com";
+  const API = "https://whiscey.net/api/status/";
+  const $ = id => document.getElementById(id);
+  const state = $("state"), stateText = $("stateText");
+  let lastFetch = 0, timer = null, edition = "java";
+  function setState(mode, label) { state.className = "state " + mode; stateText.textContent = label; }
+  function cleanText(value) {
+    if (Array.isArray(value)) return value.join("\n");
+    if (typeof value === "string") return value;
+    return "";
+  }
+  function showOffline(message) {
+    setState("offline", "OFFLINE");
+    $("players").textContent = "0";
+    $("playerCaption").textContent = "No players online";
+    $("playerBar").style.width = "0%";
+    $("version").textContent = "The server did not respond to the status check.";
+    $("versionShort").textContent = "—";
+    $("ping").textContent = "—";
+    $("motd").textContent = message || "Server is offline or temporarily unreachable.";
+    $("detail").textContent = "Check that the server is running and that server status queries are allowed.";
+  }
+  async function checkStatus(force = false) {
+    const now = Date.now();
+    if (!force && now - lastFetch < 55000) return;
+    lastFetch = now;
+    const button = $("refresh");
+    button.disabled = true;
+    setState("loading", "CHECKING SERVER...");
+    $("detail").textContent = "Requesting the latest status from the server status service.";
+    try {
+      const url = API + encodeURIComponent(SERVER) + (edition === "bedrock" ? "?bedrock=true" : "");
+      const response = await fetch(url, { cache: "no-store" });
+      if (!response.ok) throw new Error("Status service returned HTTP " + response.status);
+      const data = await response.json();
+      if (!data || data.online !== true) {
+        showOffline(data && (data.message || data.error) ? String(data.message || data.error) : "No response received. The server may be offline, restarting, or using a different edition.");
+      } else {
+        setState("online", "ONLINE");
+        const online = Number(data.players && data.players.online) || 0;
+        const max = Number(data.players && data.players.max) || 0;
+        const ver = data.version || (data.version_raw ? String(data.version_raw).replace(/§[0-9a-fk-or]/gi, "") : "Unknown");
+        $("players").textContent = online.toLocaleString() + (max ? " / " + max.toLocaleString() : "");
+        $("playerCaption").textContent = max ? "of " + max.toLocaleString() + " player slots" : "Players currently online";
+        $("playerBar").style.width = max ? Math.min(100, online / max * 100) + "%" : "0%";
+        $("version").textContent = ver + (data.port ? "  •  Port " + data.port : "");
+        $("versionShort").textContent = ver.length > 13 ? ver.slice(0, 12) + "…" : ver;
+        const latency = Number(data.latency_ms);
+        $("ping").textContent = Number.isFinite(latency) && latency > 0 ? Math.round(latency) + " ms" : "—";
+        const motd = data.motd && (data.motd.clean || data.motd.raw) ? cleanText(data.motd.clean || data.motd.raw) : (typeof data.motd === "string" ? data.motd : "");
+        $("motd").textContent = motd || "The server did not provide an MOTD.";
+        if (typeof data.icon === "string" && data.icon.startsWith("data:image/")) $("serverIcon").src = data.icon;
+        else if (typeof data.icon === "string" && /^https:\/\//.test(data.icon)) $("serverIcon").src = data.icon;
+        $("detail").textContent = data.host ? "Connected to " + data.host + (data.port ? ":" + data.port : "") + "." : "Server responded successfully.";
+      }
+      $("updated").textContent = "LAST CHECK: " + new Date().toLocaleTimeString();
+    } catch (error) {
+      setState("offline", "STATUS UNAVAILABLE");
+      $("players").textContent = "—";
+      $("playerCaption").textContent = "Could not retrieve player count";
+      $("playerBar").style.width = "0%";
+      $("version").textContent = "Status service could not be reached.";
+      $("versionShort").textContent = "—";
+      $("ping").textContent = "—";
+      $("motd").textContent = "Live information is temporarily unavailable. Please try again shortly.";
+      $("detail").textContent = error.message;
+      $("updated").textContent = "LAST CHECK: " + new Date().toLocaleTimeString();
+    } finally {
+      button.disabled = false;
+    }
+  }
+  $("refresh").addEventListener("click", () => checkStatus(true));
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(SERVER); $("copy").textContent = "COPIED"; }
+    catch { $("copy").textContent = SERVER; }
+    setTimeout(() => $("copy").textContent = "COPY", 1600);
+  });
+  $("year") && ($("year").textContent = new Date().getFullYear());
+  checkStatus(true);
+  timer = setInterval(() => checkStatus(true), 60000);
+})();
+</script>
+</body>
+</html>
