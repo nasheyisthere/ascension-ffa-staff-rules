@@ -1,0 +1,12 @@
+# Local HTTP endpoint. Put it behind an HTTPS reverse proxy for the public website.
+# Keep 127.0.0.1 if your reverse proxy runs on the same host.
+# If your hosting panel uses separate containers, bind to 0.0.0.0 and firewall the port
+# so only your reverse proxy can reach it.
+bind-address: "127.0.0.1"
+port: 8765
+
+# Must match the website origin (not its page path).
+allowed-origin: "https://nasheyisthere.github.io"
+
+# Refresh the in-memory ping average every 20 ticks (1 second).
+sample-refresh-ticks: 20

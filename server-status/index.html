@@ -81,7 +81,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
       </section>
       <div class="stats">
         <div class="chip"><span class="chip-icon">▣</span> Version <b id="versionShort">—</b></div>
-        <div class="chip"><span class="chip-icon">◈</span> Ping <b id="ping">—</b></div>
+        <div class="chip"><span class="chip-icon">◈</span> Avg Player Ping <b id="ping" title="Average of connected players’ in-game ping">SETUP</b></div>
         <div class="chip"><span class="chip-icon">⌁</span> Port <b id="serverPort">—</b></div>
         <div class="chip"><span class="chip-icon">#</span> Protocol <b id="protocol">—</b></div>
       </div>
@@ -104,13 +104,15 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
         </div>
       </footer>
     </section>
-    <p class="subnote">Server data updates approximately every 60 seconds · <a href="https://whiscey.net/minecraft-server-status-api" target="_blank" rel="noopener noreferrer">Status API</a></p>
+    <p class="subnote">Player ping refreshes every 5 seconds · server status updates every 60 seconds · <a href="https://whiscey.net/minecraft-server-status-api" target="_blank" rel="noopener noreferrer">Status API</a></p>
   </div>
 </main>
 <script>
 (() => {
   const SERVER = "ascension.randombayan.com";
   const API = "https://whiscey.net/api/status/";
+  // Public HTTPS reverse-proxy URL for the Paper/Spigot or Velocity ping plugin.
+  const PLAYER_PING_API = "https://ascension.randombayan.com/api/ping";
   const $ = id => document.getElementById(id);
   let lastFetch = 0;
   const state = $("state");
@@ -250,12 +252,11 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
         const online = Number(data.players && data.players.online) || 0;
         const max = Number(data.players && data.players.max) || 0;
         const version = data.version || (data.version_raw ? String(data.version_raw).replace(/§[0-9a-fk-or]/gi, "") : "Unknown");
-        const latency = Number(data.latency_ms);
-
+        
         $("players").textContent = online.toLocaleString();
         $("capacity").textContent = max > 0 ? online.toLocaleString() + " of " + max.toLocaleString() + " player slots" : "Players currently online";
         $("versionShort").textContent = version;
-        $("ping").textContent = data.latency_ms !== null && data.latency_ms !== undefined && Number.isFinite(latency) && latency >= 0 ? Math.round(latency) + " ms" : "—";
+        $("ping").textContent = "SETUP";
         $("serverPort").textContent = data.port ? String(data.port) : "—";
         $("protocol").textContent = data.protocol !== null && data.protocol !== undefined ? String(data.protocol) : "—";
 
@@ -287,6 +288,35 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;back
       refreshButton.disabled = false;
     }
   }
+
+  async function refreshPlayerPing() {
+    const output = $("ping");
+    try {
+      const response = await fetch(PLAYER_PING_API, {cache:"no-store"});
+      if (!response.ok) throw new Error("Ping endpoint returned HTTP " + response.status);
+      const data = await response.json();
+      const average = Number(data.averagePingMs);
+      const samples = Number(data.sampleCount) || 0;
+      const online = Number(data.onlinePlayers) || 0;
+
+      if (samples > 0 && Number.isFinite(average) && average >= 0) {
+        output.textContent = Math.round(average) + " ms";
+        output.title = "Average in-game ping across " + samples + " connected players. " + online + " player(s) online. Updated " + (data.updatedAt || "recently") + ".";
+      } else if (online === 0) {
+        output.textContent = "—";
+        output.title = "No players are currently online.";
+      } else {
+        output.textContent = "—";
+        output.title = "Players are online, but no valid ping samples are available yet.";
+      }
+    } catch (error) {
+      output.textContent = "SETUP";
+      output.title = "Player ping plugin API is not reachable. Install the Paper/Spigot or Velocity plugin and configure the HTTPS /api/ping route.";
+    }
+  }
+
+  refreshPlayerPing();
+  setInterval(refreshPlayerPing, 5000);
 
   refreshButton.addEventListener("click", () => {
     lastFetch = 0;

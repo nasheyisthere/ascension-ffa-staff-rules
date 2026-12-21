@@ -1,0 +1,6 @@
+name: AscensionPlayerPing
+version: 1.0.0
+main: com.ascensionffa.ping.paper.AscensionPlayerPing
+api-version: '1.13'
+description: Publishes aggregate live Minecraft player ping for the ASCENSION FFA website.
+author: Ascension FFA

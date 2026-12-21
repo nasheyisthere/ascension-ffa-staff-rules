@@ -1,0 +1,56 @@
+name: Build ASCENSION Player Ping Plugins
+
+on:
+  push:
+    paths:
+      - "plugins/**"
+      - ".github/workflows/build-player-ping-plugins.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  paper-spigot:
+    name: Build Paper / Spigot plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Build plugin
+        run: mvn --batch-mode --no-transfer-progress -f plugins/paper-spigot/pom.xml clean package
+      - name: Upload Paper / Spigot JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AscensionPlayerPing-PaperSpigot
+          path: plugins/paper-spigot/target/AscensionPlayerPing-PaperSpigot-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 30
+
+  velocity:
+    name: Build Velocity 4.x plugin
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+      - name: Build plugin
+        run: mvn --batch-mode --no-transfer-progress -f plugins/velocity/pom.xml clean package
+      - name: Upload Velocity JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: AscensionPlayerPing-Velocity
+          path: plugins/velocity/target/AscensionPlayerPing-Velocity-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 30
