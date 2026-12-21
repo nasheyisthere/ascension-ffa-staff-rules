@@ -42,6 +42,77 @@
     if (typeof value === "string") return value;
     return "";
   }
+
+  // Render Minecraft legacy colors and formatting without injecting server HTML.
+  function renderMinecraftMotd(value) {
+    const output = $("motd");
+    const raw = cleanText(value);
+    const colors = {
+      "0":"#000000","1":"#0000AA","2":"#00AA00","3":"#00AAAA",
+      "4":"#AA0000","5":"#AA00AA","6":"#FFAA00","7":"#AAAAAA",
+      "8":"#555555","9":"#5555FF","a":"#55FF55","b":"#55FFFF",
+      "c":"#FF5555","d":"#FF55FF","e":"#FFFF55","f":"#FFFFFF"
+    };
+    const codes = /§x(?:§[0-9a-f]){6}|&x(?:&[0-9a-f]){6}|[§&](?:#[0-9a-f]{6}|[0-9a-fk-or])/gi;
+    const style = { color: "", bold: false, italic: false, underline: false, strike: false };
+    output.replaceChildren();
+
+    const flush = text => {
+      if (!text) return;
+      const hasStyle = style.color || style.bold || style.italic || style.underline || style.strike;
+      if (!hasStyle) {
+        output.appendChild(document.createTextNode(text));
+        return;
+      }
+      const span = document.createElement("span");
+      span.textContent = text;
+      if (style.color) span.style.color = style.color;
+      if (style.bold) span.style.fontWeight = "700";
+      if (style.italic) span.style.fontStyle = "italic";
+      const decorations = [];
+      if (style.underline) decorations.push("underline");
+      if (style.strike) decorations.push("line-through");
+      if (decorations.length) span.style.textDecoration = decorations.join(" ");
+      output.appendChild(span);
+    };
+
+    let cursor = 0;
+    let match;
+    while ((match = codes.exec(raw)) !== null) {
+      flush(raw.slice(cursor, match.index));
+      const token = match[0];
+      const lower = token.toLowerCase();
+      let hex = "";
+      if (lower.startsWith("§x") || lower.startsWith("&x")) {
+        hex = token.slice(2).replace(/[§&]/g, "").toLowerCase();
+      } else if (lower.startsWith("&#")) {
+        hex = lower.slice(2);
+      } else if (lower[1] === "#") {
+        hex = lower.slice(2);
+      }
+
+      if (/^[0-9a-f]{6}$/.test(hex)) {
+        style.color = "#" + hex;
+        style.bold = style.italic = style.underline = style.strike = false;
+      } else {
+        const code = lower[1];
+        if (colors[code]) {
+          style.color = colors[code];
+          style.bold = style.italic = style.underline = style.strike = false;
+        } else if (code === "l") style.bold = true;
+        else if (code === "o") style.italic = true;
+        else if (code === "n") style.underline = true;
+        else if (code === "m") style.strike = true;
+        else if (code === "r") {
+          style.color = "";
+          style.bold = style.italic = style.underline = style.strike = false;
+        }
+        // §k / &k (obfuscated text) is intentionally left readable.
+      }
+      cursor = codes.lastIndex;
+    }
+    flush(raw.slice(cursor));
+  }
   function showOffline(message) {
     setState("offline", "OFFLINE");
     $("players").textContent = "0";
@@ -80,8 +151,11 @@
         $("versionShort").textContent = ver.length > 13 ? ver.slice(0, 12) + "…" : ver;
         const latency = Number(data.latency_ms);
         $("ping").textContent = Number.isFinite(latency) && latency > 0 ? Math.round(latency) + " ms" : "—";
-        const motd = data.motd && (data.motd.clean || data.motd.raw) ? cleanText(data.motd.clean || data.motd.raw) : (typeof data.motd === "string" ? data.motd : "");
-        $("motd").textContent = motd || "The server did not provide an MOTD.";
+        // Prefer raw MOTD so Minecraft § / & color codes are preserved.
+        const motd = data.motd && (data.motd.raw || data.motd.clean)
+          ? cleanText(data.motd.raw || data.motd.clean)
+          : (typeof data.motd === "string" ? data.motd : "");
+        renderMinecraftMotd(motd || "The server did not provide an MOTD.");
         if (typeof data.icon === "string" && data.icon.startsWith("data:image/")) $("serverIcon").src = data.icon;
         else if (typeof data.icon === "string" && /^https:\/\//.test(data.icon)) $("serverIcon").src = data.icon;
         $("detail").textContent = data.host ? "Connected to " + data.host + (data.port ? ":" + data.port : "") + "." : "Server responded successfully.";
